@@ -320,6 +320,14 @@ export class Gradient {
     this.minigl.render();
   }
 
+  toDataURL() {
+    if (!this.el || !this.minigl) {
+      throw new Error('Call initGradient before exporting a PNG');
+    }
+    this.minigl.render();
+    return this.el.toDataURL('image/png');
+  }
+
   getGradientColors() {
     return this.inputColors;
   }

@@ -134,6 +134,15 @@ Mesh Gradient Model
 }
 ```
 
+## Export a PNG
+
+In the browser, after `initGradient`, use the current canvas as an image:
+
+```js
+const image = new Image();
+image.src = gradient.toDataURL();
+```
+
 ## Credits
 
 - Stripe - `https://stripe.com`
