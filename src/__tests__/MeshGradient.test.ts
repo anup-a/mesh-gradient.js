@@ -12,5 +12,9 @@ test('create new Mesh Gradient', () => {
 
   const meshGradient = new MeshGradient();
   expect(meshGradient).not.toBe(undefined);
+  const capture = jest.spyOn(newCanvas, 'toDataURL').mockReturnValue('data:image/png;base64,AA==');
+  expect(() => meshGradient.toDataURL()).toThrow(/initGradient/);
   expect(meshGradient.initGradient('#my-canvas', colors)).not.toBe(undefined);
+  expect(meshGradient.toDataURL()).toBe('data:image/png;base64,AA==');
+  expect(capture).toHaveBeenCalledWith('image/png');
 });
